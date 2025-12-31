@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧙‍♂️ Indian Wizard New Year Memes 🎊</title>
+    <style>
+        body {
+            background: linear-gradient(45deg, #ff6b35, #f7931e, #ffd23f);
+            font-family: 'Comic Sans MS', cursive;
+            text-align: center;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.9);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .wizard-hat {
+            font-size: 4em;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-30px); }
+            60% { transform: translateY(-15px); }
+        }
+        .meme-box {
+            background: #fff;
+            border: 3px solid #ff6b35;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .hindi-text {
+            font-size: 1.5em;
+            color: #d32f2f;
+            font-weight: bold;
+        }
+        .english-text {
+            font-size: 1.2em;
+            color: #1976d2;
+            margin-top: 10px;
+        }
+        button {
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 25px;
+            cursor: pointer;
+            margin: 10px;
+            transition: transform 0.3s;
+        }
+        button:hover {
+            transform: scale(1.1);
+        }
+        .sparkles {
+            font-size: 2em;
+            animation: sparkle 1.5s infinite;
+        }
+        @keyframes sparkle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="wizard-hat">🧙‍♂️</div>
+        <h1>🎊 Indian Wizard's New Year Magic 🎊</h1>
+        
+        <div id="meme-container">
+            <div class="meme-box">
+                <div class="sparkles">✨ ✨ ✨</div>
+                <div class="hindi-text">नया साल मुबारक हो! 🎉</div>
+                <div class="english-text">May your 2026 be more magical than a Bollywood dance sequence!</div>
+                <div class="sparkles">✨ ✨ ✨</div>
+            </div>
+        </div>
+
+        <button onclick="generateMeme()">🪄 Cast New Year Spell</button>
+        <button onclick="generateHindiMeme()">🕉️ Hindi Magic</button>
+        <button onclick="generateFunnyMeme()">😂 Funny Wizard</button>
+    </div>
+
+    <script>
+        const wizardMemes = [
+            {
+                hindi: "इस साल आपके सपने पूरे हों! 🌟",
+                english: "This wizard predicts your dreams will come true faster than instant noodles cook!"
+            },
+            {
+                hindi: "खुशियों का जादू हो आप पर! ✨",
+                english: "May happiness stick to you like mehendi on hands!"
+            },
+            {
+                hindi: "नई शुरुआत, नई उमंग! 🎊",
+                english: "New year, new me... but still the same love for chai and samosas!"
+            }
+        ];
+
+        const funnyMemes = [
+            {
+                hindi: "पैसा हो इतना कि गिनते-गिनते थक जाओ! 💰",
+                english: "May you have so much money that counting it becomes your cardio!"
+            },
+            {
+                hindi: "सफलता ऐसी मिले जैसे मम्मी का प्यार! 💕",
+                english: "Success should come to you like mom's love - unlimited and unconditional!"
+            },
+            {
+                hindi: "खुशी हो इतनी कि पड़ोसी जल जाएं! 😄",
+                english: "Be so happy that your neighbors think you won the lottery!"
+            }
+        ];
+
+        const hindiMemes = [
+            {
+                hindi: "भगवान करे आपका साल शानदार हो! 🙏",
+                english: "May Lord bless you with a year more awesome than a superhit Bollywood movie!"
+            },
+            {
+                hindi: "मंगलमय हो आपका नववर्ष! 🌺",
+                english: "May your new year be as auspicious as finding parking in Mumbai!"
+            },
+            {
+                hindi: "सुख-समृद्धि से भरा हो आपका घर! 🏠",
+                english: "May your home be filled with more joy than a Indian wedding!"
+            }
+        ];
+
+        function generateMeme() {
+            const meme = wizardMemes[Math.floor(Math.random() * wizardMemes.length)];
+            displayMeme(meme);
+        }
+
+        function generateHindiMeme() {
+            const meme = hindiMemes[Math.floor(Math.random() * hindiMemes.length)];
+            displayMeme(meme);
+        }
+
+        function generateFunnyMeme() {
+            const meme = funnyMemes[Math.floor(Math.random() * funnyMemes.length)];
+            displayMeme(meme);
+        }
+
+        function displayMeme(meme) {
+            const container = document.getElementById('meme-container');
+            container.innerHTML = `
+                <div class="meme-box">
+                    <div class="sparkles">✨ 🧙‍♂️ ✨</div>
+                    <div class="hindi-text">${meme.hindi}</div>
+                    <div class="english-text">${meme.english}</div>
+                    <div class="sparkles">🎊 🪄 🎊</div>
+                </div>
+            `;
+        }
+
+        // Auto-generate a meme every 5 seconds
+        setInterval(() => {
+            const allMemes = [...wizardMemes, ...hindiMemes, ...funnyMemes];
+            const randomMeme = allMemes[Math.floor(Math.random() * allMemes.length)];
+            displayMeme(randomMeme);
+        }, 5000);
+    </script>
+</body>
+</html>
